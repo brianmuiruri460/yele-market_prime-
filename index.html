@@ -1,1 +1,143 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YELE MARKETS.PRIME</title>
+  <style>
+    :root { --navy:#080e1c; --card:#111d31; --green:#00d9a5; --text:#f7fafc; --muted:#aab7ca; --line:#263650; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--navy); color:var(--text); font-family:Arial,sans-serif; }
+    header { height:96px; display:flex; align-items:center; justify-content:space-between; padding:0 38px; background:#101b30; border-bottom:1px solid var(--line); }
+    .brand h1 { margin:0 0 4px; color:var(--green); font-size:20px; letter-spacing:1px; }
+    .brand small { color:var(--muted); font-size:10px; letter-spacing:2px; }
+    .header-actions { display:flex; align-items:center; gap:16px; }
+    .demo-badge { border:1px solid #31526a; color:var(--muted); border-radius:20px; padding:8px 12px; font-size:11px; }
+    .profile { width:38px; height:38px; border-radius:50%; background:var(--green); color:#07111c; display:grid; place-items:center; font-weight:800; }
+    main { max-width:1180px; margin:0 auto; padding:28px 24px 40px; display:grid; grid-template-columns:1fr 340px; gap:20px; }
+    .left-column,.right-column { display:flex; flex-direction:column; gap:20px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .welcome { min-height:112px; padding:22px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .welcome h2 { margin:0 0 8px; font-size:20px; }
+    .welcome p { margin:0; color:var(--muted); font-size:13px; }
+    .balance-box { text-align:right; }
+    .balance-box small { display:block; color:var(--muted); margin-bottom:6px; }
+    .balance { color:var(--green); font-size:30px; font-weight:800; }
+    .markets { padding:18px 20px 8px; }
+    .section-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .section-head h3 { margin:0; font-size:15px; }
+    .section-head span { color:var(--muted); font-size:11px; }
+    table { width:100%; border-collapse:collapse; }
+    th { color:var(--muted); font-size:10px; font-weight:500; text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); }
+    td { font-size:12px; padding:13px 8px; border-bottom:1px solid rgba(38,54,80,.7); }
+    tr:last-child td { border-bottom:0; }
+    .pair { display:flex; align-items:center; gap:9px; font-weight:700; }
+    .coin { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:#213553; color:#8eddd0; font-size:11px; }
+    .up { color:var(--green); } .down { color:#ff8a8a; }
+    .chart-card { height:278px; padding:18px 20px 12px; }
+    .chart-card h3 { margin:0 0 12px; font-size:15px; }
+    .chart-area { height:220px; }
+    .chart-area svg { width:100%; height:100%; }
+    .trade-card { padding:20px; }
+    .trade-card h3 { margin:0 0 18px; font-size:15px; }
+    .trade-card label { display:block; color:var(--muted); font-size:10px; margin:10px 0 7px; }
+    input { width:100%; height:44px; padding:0 12px; border:1px solid var(--line); border-radius:7px; background:#0d1728; color:var(--text); outline:none; }
+    input:focus { border-color:var(--green); }
+    .side-buttons { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:16px 0 12px; }
+    .side-buttons button { height:42px; border:1px solid var(--line); border-radius:7px; background:#16243a; color:var(--muted); font-weight:700; cursor:pointer; }
+    .side-buttons button.active.buy { background:var(--green); color:#07111c; border-color:var(--green); }
+    .side-buttons button.active.sell { background:#ff8a8a; color:#07111c; border-color:#ff8a8a; }
+    .execute { width:100%; height:46px; border:0; border-radius:7px; background:var(--green); color:#07111c; font-weight:800; margin-top:8px; cursor:pointer; }
+    #message { min-height:16px; margin:12px 0 0; color:var(--muted); font-size:11px; text-align:center; }
+    .account-card { padding:18px 20px; }
+    .account-card h3 { margin:0 0 14px; font-size:15px; }
+    .account-row { display:flex; justify-content:space-between; padding:8px 0; font-size:11px; color:var(--muted); }
+    .account-row strong { color:var(--text); }
+    @media (max-width:860px) { main { grid-template-columns:1fr; } .right-column { display:grid; grid-template-columns:1fr 1fr; } }
+    @media (max-width:560px) {
+      header { height:82px; padding:0 16px; } .demo-badge { display:none; }
+      main { padding:16px 12px; } .welcome { align-items:flex-start; flex-direction:column; gap:18px; }
+      .balance-box { text-align:left; } .right-column { display:flex; }
+      th:nth-child(3),td:nth-child(3),th:nth-child(5),td:nth-child(5) { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><h1>YELE MARKETS.PRIME</h1><small>TRADE SMART. GROW STRONG.</small></div>
+    <div class="header-actions"><div class="demo-badge">Demo Account</div><div class="profile">YT</div></div>
+  </header>
+  <main>
+    <div class="left-column">
+      <section class="card welcome">
+        <div><h2>Welcome Trader 👋</h2><p>Your trading journey starts here.</p></div>
+        <div class="balance-box"><small>DEMO ACCOUNT BALANCE</small><div class="balance" id="balance">$10,000.00</div></div>
+      </section>
+      <section class="card markets">
+        <div class="section-head"><h3>Market Dashboard</h3><span>Prices delayed</span></div>
+        <table>
+          <thead><tr><th>Market</th><th>Price</th><th>24h</th><th>Trend</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><div class="pair"><span class="coin">€</span>EUR / USD</div></td><td>1.08424</td><td class="up">+0.18%</td><td class="up">Bullish</td><td>Open</td></tr>
+            <tr><td><div class="pair"><span class="coin">£</span>GBP / USD</div></td><td>1.27182</td><td class="down">-0.06%</td><td class="down">Bearish</td><td>Open</td></tr>
+            <tr><td><div class="pair"><span class="coin">¥</span>USD / JPY</div></td><td>149.620</td><td class="up">+0.32%</td><td class="up">Bullish</td><td>Open</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="card chart-card">
+        <h3>EUR / USD</h3>
+        <div class="chart-area">
+          <svg viewBox="0 0 760 220" preserveAspectRatio="none" aria-label="Market price chart">
+            <g stroke="#263650" stroke-width="1" opacity=".6"><line x1="0" y1="35" x2="760" y2="35"/><line x1="0" y1="90" x2="760" y2="90"/><line x1="0" y1="145" x2="760" y2="145"/><line x1="0" y1="200" x2="760" y2="200"/></g>
+            <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00d9a5" stop-opacity=".2"/><stop offset="100%" stop-color="#00d9a5" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 170 L35 158 L70 166 L105 144 L140 150 L175 132 L210 140 L245 118 L280 126 L315 105 L350 112 L385 96 L420 104 L455 82 L490 92 L525 70 L560 78 L595 58 L630 64 L665 48 L700 55 L760 34 L760 220 L0 220 Z" fill="url(#area)"/>
+            <path d="M0 170 L35 158 L70 166 L105 144 L140 150 L175 132 L210 140 L245 118 L280 126 L315 105 L350 112 L385 96 L420 104 L455 82 L490 92 L525 70 L560 78 L595 58 L630 64 L665 48 L700 55 L760 34" fill="none" stroke="#00d9a5" stroke-width="2"/>
+          </svg>
+        </div>
+      </section>
+    </div>
+    <aside class="right-column">
+      <section class="card trade-card">
+        <h3>Demo Trading</h3>
+        <label>Trade amount</label>
+        <input id="amount" type="number" min="1" placeholder="Enter amount ($)">
+        <div class="side-buttons"><button id="buyBtn" class="active buy">BUY</button><button id="sellBtn">SELL</button></div>
+        <button class="execute" id="execute">Place Buy Order</button>
+        <p id="message">Choose a demo trade.</p>
+      </section>
+      <section class="card account-card">
+        <h3>Account Summary</h3>
+        <div class="account-row"><span>Account type</span><strong>Demo</strong></div>
+        <div class="account-row"><span>Open positions</span><strong id="positions">0</strong></div>
+        <div class="account-row"><span>Margin used</span><strong>$0.00</strong></div>
+        <div class="account-row"><span>Available</span><strong id="available">$10,000.00</strong></div>
+      </section>
+    </aside>
+  </main>
+  <script>
+    let balance=10000, openPositions=0, side='BUY';
+    const buyBtn=document.getElementById('buyBtn'), sellBtn=document.getElementById('sellBtn'), execute=document.getElementById('execute');
+    function setSide(value){
+      side=value;
+      buyBtn.className=value==='BUY'?'active buy':'';
+      sellBtn.className=value==='SELL'?'active sell':'';
+      execute.textContent=`Place ${value==='BUY'?'Buy':'Sell'} Order`;
+      execute.style.background=value==='BUY'?'var(--green)':'#ff8a8a';
+    }
+    buyBtn.onclick=()=>setSide('BUY');
+    sellBtn.onclick=()=>setSide('SELL');
+    execute.onclick=()=>{
+      const amount=Number(document.getElementById('amount').value), message=document.getElementById('message');
+      if(!amount||amount<=0||amount>balance){ message.textContent='Enter a valid amount.'; message.style.color='#ff8a8a'; return; }
+      balance-=amount; openPositions+=1;
+      const formatted='$'+balance.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+      document.getElementById('balance').textContent=formatted;
+      document.getElementById('available').textContent=formatted;
+      document.getElementById('positions').textContent=openPositions;
+      message.textContent=side+' demo order placed: $'+amount.toLocaleString();
+      message.style.color='var(--green)';
+      document.getElementById('amount').value='';
+    };
+  </script>
+</body>
+</html>
